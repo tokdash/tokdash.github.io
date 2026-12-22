@@ -7,6 +7,7 @@ Codex, Claude Code, OpenCode, Gemini CLI, Kimi CLI, ZCode, and
 
 - **`/`** — the marketing landing page (`index.html`).
 - **`/demo/`** — the live, interactive dashboard demo (`demo/index.html`).
+- **[`/demo/?recap=2026`](/demo/?recap=2026)** opens the sample recap over the dashboard. The public player uses a fixed synthetic year and disables personal imports, live reports and local AI. The default demo build refreshes the player and its scripts too.
 
 > **The data on the demo page is fully synthetic.** A small in-browser shim
 > (`static/mock-api.js`) intercepts every `/api/*` request and returns deterministic

@@ -17,6 +17,7 @@ Without --upstream this reads ../tokdash, which is usually someone's work in pro
 Fails loudly if an injection anchor no longer matches the upstream UI.
 """
 import argparse
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -110,6 +111,13 @@ def render(upstream_html: str) -> str:
     return html
 
 
+def render_recap(html: str) -> str:
+    """Keep local imports, usage reads and model connections off the public site."""
+    anchor = '<html lang="en">'
+    once(html, anchor)
+    return html.replace(anchor, '<html lang="en" data-demo>')
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--upstream", default=str(DEFAULT_UPSTREAM),
@@ -122,6 +130,13 @@ def main() -> None:
 
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
+    if out == DEFAULT_OUT:
+        source = upstream.parent
+        assets = ROOT / "static"
+        recap = render_recap((source / "recap.html").read_text(encoding="utf-8"))
+        (assets / "recap.html").write_text(recap, encoding="utf-8")
+        for module in (source / "js").glob("recap-*.js"):
+            shutil.copyfile(module, assets / "js" / module.name)
     print(f"wrote {out} ({len(html)} chars) from {upstream}")
 
 
