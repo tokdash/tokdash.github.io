@@ -875,6 +875,7 @@
     qwen_code: "qwen_code",
     openclaw: "openclaw",
     qoder_cli: "qoder_cli",
+    minimax: "minimax",
   };
   const TOOL_LABELS = {
     codex: "Codex",
@@ -897,6 +898,7 @@
     qwen_code: "Qwen Code",
     openclaw: "OpenClaw",
     qoder_cli: "Qoder CLI",
+    minimax: "MiniMax Code",
   };
 
   // ---------- Active-time model (v1.7.0) ----------

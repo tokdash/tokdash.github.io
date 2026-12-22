@@ -169,6 +169,11 @@ def compare(report: Report, upstream: Path, mock: dict, mock_error: str) -> None
                  f"{first_difference(served, built)} -- rerun build_demo.py --upstream "
                  f"{upstream}/src/tokdash/static/index.html")
 
+    recap = (upstream / "src/tokdash/static/recap.html").read_text(encoding="utf-8")
+    report.check("the recap is the current sample-only player",
+                 here("static/recap.html") == build_demo.render_recap(recap),
+                 "rerun build_demo.py to refresh the recap")
+
     # 2. Verbatim copies the header and the theme read at runtime.
     reported = here("static/themes.css")
     report.check("static/themes.css is upstream's", reported == up["themes_css"],
