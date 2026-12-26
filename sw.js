@@ -4,8 +4,8 @@
 
 const BASE_PATH = new URL(self.location.href).searchParams.get("base") || "";
 // Bumped with the shell it pre-caches, and cache.addAll only ever runs on install:
-// v3 moved the demo onto static/vendor/, v4 the shell that opens on Elevated style.
-const CACHE_NAME = `tokdash-demo-v6${BASE_PATH ? `-${encodeURIComponent(BASE_PATH)}` : ""}`;
+// v3 moved the demo onto static/vendor/, v4 the shell that opens on Elevated style, v7 the v2.8.6 shell and recap.
+const CACHE_NAME = `tokdash-demo-v7${BASE_PATH ? `-${encodeURIComponent(BASE_PATH)}` : ""}`;
 
 function appPath(path) {
   return `${BASE_PATH || ""}${path}`;
