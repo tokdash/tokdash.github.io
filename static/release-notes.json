@@ -1,6 +1,69 @@
 {
-  "current": "2.8.3",
+  "current": "2.8.6",
   "releases": [
+    {
+      "version": "2.8.6",
+      "date": "2026-12-26",
+      "sections": [
+        {
+          "type": "changed",
+          "items": [
+            "On phones, the ☰ menu is the only page menu and the header names the current page. Overview's header takes about 124px instead of 420px. Date presets such as Yesterday are under More ranges, summary cards sit two per row, and the Sessions buttons are no longer cut off.",
+            "Date controls only appear on pages that use them. Report no longer shows \"Today\" above a full month.",
+            "In Report, a rise is red and a fall is green, as on Overview and Servers.",
+            "Usage by Tool gives each slice its own color. Past six tools, the smaller ones share one slice.",
+            "Settings lists language, theme and style first, and the Add a server form starts folded. Quota asks for local credential access once per server instead of on every card. Costs use thousands separators."
+          ]
+        },
+        {
+          "type": "fixed",
+          "items": [
+            "The 2026 Recap shows your real project names instead of \"Project 1\", and projects with the same name on several machines count as one. The sample recap uses made-up names. Save private data now includes project names; share cards still leave them out. /api/insights returns the names in replay_projects.",
+            "Chart labels on Overview, Quota and in session details are readable in dark mode, and Quota charts follow a theme switch.",
+            "The Settings panel has one even background color, and the phone menu is no longer see-through.",
+            "Sidebar pages can be opened with the keyboard."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "2.8.5",
+      "date": "2026-12-26",
+      "sections": [
+        {
+          "type": "added",
+          "items": [
+            "Usage and sessions now include additional Codex homes such as ~/.codex2 and ~/.codex-work, including archived rollouts. Set CODEX_HOME to scan only one home. Local quota snapshots distinguish accounts even when Codex omits the account ID.",
+            "Pricing DB 2.0.54 adds Tencent HY4.1 Flash."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "2.8.4",
+      "date": "2026-12-24",
+      "sections": [
+        {
+          "type": "added",
+          "items": [
+            "A banner at the top of the dashboard opens the 2026 Recap. It shows from December 1 to January 31, and closing it hides it in that browser."
+          ]
+        },
+        {
+          "type": "changed",
+          "items": [
+            "The recap opens on your own data, and the switch to sample data is gone. Charts label their peaks, the year has a daily chart, and long model names no longer carry a provider prefix. The Lineup and Seasons chapters are now called Tools and Months."
+          ]
+        },
+        {
+          "type": "fixed",
+          "items": [
+            "The recap no longer downloads every usage record, which could be over 100 MB for a heavy year and could end in \"unable to load\". It now asks for hourly totals.",
+            "One server that is offline, outdated or in another time zone no longer stops the whole recap. It loads the others and names the ones it left out. If nothing loads, it says why and offers a retry."
+          ]
+        }
+      ]
+    },
     {
       "version": "2.8.3",
       "date": "2026-12-22",
